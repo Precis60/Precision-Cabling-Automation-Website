@@ -2,49 +2,34 @@
 <html lang="en-AU">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#100e0c" />
     <style>
       html, body { background: #100e0c; color: #f6f1e8; }
     </style>
-    <title>Precision Cabling &amp; Automation</title>
-    <meta
-      name="description"
-      content="Consultation-led design, then installed and programmed, for security, networks, lighting and AV across Melbourne, the Mornington Peninsula and the Bellarine."
-    />
-    <meta property="og:title" content="Precision Cabling &amp; Automation" />
-    <meta
-      property="og:description"
-      content="Consultation, design, installation and programming for homes and commercial sites."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_AU" />
+    <!--head--><title>Precision Cabling &amp; Automation</title><!--/head-->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Outfit:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
-    <!-- Start Single Page Apps for GitHub Pages -->
-    <script type="text/javascript">
-      (function(l) {
-        if (l.search[1] === '/' ) {
-          var decoded = l.search.slice(1).split('&').map(function(s) {
-            return s.replace(/~and~/g, '&')
-          }).join('?');
-          // HashRouter reads the route from the hash. Keep the project-site
-          // path so GitHub Pages still serves this index, including old ?/ links.
-          if (!l.hash) {
-            window.history.replaceState(null, null, l.pathname + '#' + decoded);
-          }
-        }
-      }(window.location))
+    <script>
+      // Old links looked like /#/contact or /?/contact. Send them to the real page.
+      (function (l) {
+        var old = l.hash.indexOf('#/') === 0 ? l.hash.slice(2)
+          : l.search.indexOf('?/') === 0 ? l.search.slice(2).replace('&', '?').replace(/~and~/g, '&') : '';
+        if (!old) return;
+        var parts = old.split('?');
+        var path = parts[0].replace(/^[\/\\]+|[\/\\]+$/g, '');
+        path = { about: 'about-us', 'home-garden': 'services/home-garden' }[path] || path;
+        l.replace('%BASE_URL%' + (path ? path + '/' : '') + (parts[1] ? '?' + parts[1] : ''));
+      })(window.location);
     </script>
-    <!-- End Single Page Apps for GitHub Pages -->
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="./src/main.jsx"></script>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

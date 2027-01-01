@@ -25,31 +25,35 @@ npm run lint
 
 ## Contact form
 
-The consultation and contact forms collect name, email, phone, site type, systems of interest, timeline, and a message.
+Name, phone, email and a message are required. Site type, timeline and systems are optional.
 
-- Set `VITE_CONTACT_FORM_ENDPOINT` to post the enquiry in the page. A Formspree endpoint looks like `https://formspree.io/f/xxxxxxxx`. A Resend setup should be a URL you control that accepts the JSON body (`name`, `email`, `phone`, `siteType`, `systems`, `timeline`, `enquiryType`, `message`) and sends it to `jamie@projects-consultant.com`.
-- When the variable is empty, **Send enquiry** opens the visitor’s email application with the message addressed to `jamie@projects-consultant.com`. The same text is shown on the page so it can be copied if the mail app does not open.
+- Set the repository secret `VITE_CONTACT_FORM_ENDPOINT` to send enquiries from the page. A Formspree endpoint looks like `https://formspree.io/f/xxxxxxxx`. Any URL that accepts the JSON body (`name`, `email`, `phone`, `siteType`, `systems`, `timeline`, `enquiryType`, `message`) works.
+- **Until it is set, Send enquiry only opens the visitor's email app**, and enquiries can be lost.
 
-Copy `.env.example` to `.env` for local values. In GitHub Actions, store `VITE_CONTACT_FORM_ENDPOINT` and, if you want cookieless analytics, `VITE_PLAUSIBLE_DOMAIN` as repository secrets. Analytics is not loaded when the domain is unset.
+Set the repository secret `VITE_PLAUSIBLE_DOMAIN` to count visits, phone-link clicks and sent enquiries with Plausible. Nothing loads while it is unset. The privacy policy changes its wording to match.
 
-## GitHub Pages and the custom domain
+Secrets apply at the next deploy. Copy `.env.example` to `.env` for local values.
 
-A push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes `dist/` to GitHub Pages. The published project site is:
+## Pages and addresses
 
-https://precis60.github.io/Precision-Cabling-Automation-Website/
+`npm run build` writes a complete HTML file for every page, plus `sitemap.xml`, `robots.txt` and `404.html` (`scripts/prerender.js`). Old `#/` links are sent to the matching page. New pages need a route in `src/App.jsx` and an entry in `PAGES` in `src/entry-server.jsx`; pages added to `src/landingContent.js` get both automatically.
 
-`base` in `vite.config.js` is `/Precision-Cabling-Automation-Website/` so asset paths match that URL.
+## Moving to precisioncabling.com.au
 
-To serve the site on `precisioncabling.com.au`:
+A push to `main` runs `.github/workflows/deploy.yml` and publishes to https://precis60.github.io/Precision-Cabling-Automation-Website/. To move to the custom domain:
 
-1. In the GitHub repository, set the Pages custom domain and turn on HTTPS.
-2. At the DNS host for `precisioncabling.com.au`, point the name at GitHub Pages:
-   - Apex `A` records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `www` `CNAME` to `precis60.github.io`
-3. Change `base` in `vite.config.js` to `'/'`, add a `CNAME` file if GitHub does not create one, and redeploy. Until `base` is `/`, a custom domain will request assets under the repository path and the pages will not load correctly.
-4. After the new host answers, redirect the old Squarespace site to it.
+1. At the DNS host, point the name at GitHub Pages. `www`: `CNAME` to `precis60.github.io`. Apex: `A` records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`. Leave the mail (`MX` and `TXT`) records alone.
+2. In the repository, under Settings, Secrets and variables, Actions, Variables, add `VITE_SITE_URL` with the value `https://www.precisioncabling.com.au/`, then run the deploy again. The build sets every address and writes the `CNAME` file.
+3. Under Settings, Pages, confirm the custom domain and turn on Enforce HTTPS.
+4. Cancel the Squarespace site once the new one answers on the domain.
 
-DNS is not changed by this repository.
+Do steps 1 and 2 together: with the variable set, the site no longer loads at the github.io address.
+
+## Content to fill in
+
+- `src/projects.js`: published projects. The Work page and menu link appear with the first one.
+- `src/credentials.js`: licences and insurance. Empty items stay hidden.
+- `src/site.js`: email address and `legalName`, the registered entity.
 
 ## Contact details on the site
 
@@ -57,11 +61,9 @@ DNS is not changed by this repository.
 - 0413 729 663
 - jamie@projects-consultant.com
 
-Consultation fee, insurance, licences, and case-study narratives are marked as placeholders until the principal supplies them.
-
 ## Photographs
 
-Illustrative images live in [`public/images`](public/images). [`public/images/README.md`](public/images/README.md) lists each slot: filename, where it appears, and the size and aspect to match when replacing it. Swap a file and keep the filename. The current files are Unsplash photographs under the [Unsplash License](https://unsplash.com/license). They are not projects of this practice, and not the premises. Case-study frames stay empty until a narrative can be published.
+Illustrative images live in [`public/images`](public/images). [`public/images/README.md`](public/images/README.md) lists each slot: filename, where it appears, and the size and aspect to match when replacing it. Swap a file and keep the filename. The current files are Unsplash photographs under the [Unsplash License](https://unsplash.com/license). They are not projects of this practice, and not the premises.
 
 ## What this repository no longer contains
 

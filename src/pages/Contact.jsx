@@ -8,16 +8,16 @@ export default function Contact() {
     <>
       <Seo
         title="Contact | Precision Cabling & Automation"
-        description="Contact Precision Cabling & Automation in Yarraville. Book a consultation, request a site assessment, or call 0413 729 663 for urgent 24-hour support."
-        path="/contact"
+        description="Contact Precision Cabling & Automation in Yarraville. Book a consultation, send plans, ask about maintenance, or call 0413 729 663 for urgent 24-hour support."
+        path="/contact/"
       />
       <section className="narrow-hero">
         <div className="wrap">
           <span className="kicker">Contact</span>
-          <h1>Write, or call.</h1>
+          <h1>Talk to us about your site.</h1>
           <p className="lede">
-            Use the form for a consultation, a site assessment, or a general note.
-            For an urgent fault, call. Support and call-out are available 24 hours.
+            Send a short note and we will come back to you with the next step.
+            For an urgent fault, call at any hour.
           </p>
         </div>
       </section>
@@ -27,7 +27,7 @@ export default function Contact() {
             <figure className="contact-figure">
               <img
                 src={imageSrc("detail-interior.jpg")}
-                alt="Illustrative photograph of a finished interior. Not a project by this practice, and not the premises."
+                alt="Open-plan living room with a timber feature wall"
                 width="1500"
                 height="1125"
                 loading="lazy"
@@ -43,8 +43,7 @@ export default function Contact() {
               </p>
               <p>{SITE.abn}</p>
               <p className="callout">
-                Urgent support and call-out: telephone {SITE.phoneDisplay}, any hour.
-                Routine correspondence is answered from this address.
+                Urgent fault? Call {SITE.phoneDisplay}, any hour.
               </p>
             </address>
           </div>
