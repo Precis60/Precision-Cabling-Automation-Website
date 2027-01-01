@@ -15,8 +15,8 @@ export const SITE = {
 
 /** Business profiles. Paste the full address and the link appears in the footer and on Contact. */
 export const SOCIAL = [
-  { label: "Facebook", href: "" },
-  { label: "Instagram", href: "" },
+  { label: "Facebook", href: "https://www.facebook.com/precisioncablingautomation" },
+  { label: "Instagram", href: "https://www.instagram.com/precisioncabling/" },
 ].filter((item) => item.href);
 
 export const BASENAME = import.meta.env.BASE_URL.replace(/\/$/, "");
