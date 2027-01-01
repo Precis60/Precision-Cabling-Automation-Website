@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import SocialLinks from "./SocialLinks";
 import { AREA_PAGES } from "../landingContent";
 import { PROJECTS } from "../projects";
 import { LISTED_SERVICES } from "../serviceContent";
@@ -21,6 +22,7 @@ export default function Footer() {
           </p>
           {SITE.legalName && <p>{SITE.legalName}</p>}
           <p>{SITE.abn}</p>
+          <SocialLinks />
         </div>
         <div>
           <strong>Services</strong>

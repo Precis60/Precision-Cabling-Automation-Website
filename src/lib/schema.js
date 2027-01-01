@@ -1,4 +1,4 @@
-import { SERVICE_AREAS, SITE } from "../site";
+import { SERVICE_AREAS, SITE, SOCIAL } from "../site";
 
 export const businessRef = { "@type": "LocalBusiness", "@id": `${SITE.url}#business`, name: SITE.name };
 
@@ -9,6 +9,7 @@ export const businessSchema = {
   telephone: SITE.phoneTel,
   email: SITE.email,
   image: `${SITE.url}images/band-commercial.jpg`,
+  ...(SOCIAL.length ? { sameAs: SOCIAL.map((item) => item.href) } : {}),
   founder: { "@type": "Person", name: "Jamie Anderson" },
   address: {
     "@type": "PostalAddress",

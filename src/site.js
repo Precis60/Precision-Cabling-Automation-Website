@@ -13,6 +13,12 @@ export const SITE = {
   url: import.meta.env.VITE_SITE_URL,
 };
 
+/** Business profiles. Paste the full address and the link appears in the footer and on Contact. */
+export const SOCIAL = [
+  { label: "Facebook", href: "" },
+  { label: "Instagram", href: "" },
+].filter((item) => item.href);
+
 export const BASENAME = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 export const NAV = [

@@ -1714,3 +1714,15 @@ a.service-card:focus-visible .more {
     width: calc(100% - 1.5rem);
   }
 }
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}

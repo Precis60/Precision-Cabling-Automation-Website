@@ -1,5 +1,6 @@
 import Seo from "../components/Seo";
 import EnquiryForm from "../components/EnquiryForm";
+import SocialLinks from "../components/SocialLinks";
 import { imageSrc } from "../images";
 import { SITE } from "../site";
 
@@ -42,6 +43,7 @@ export default function Contact() {
                 Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
               </p>
               <p>{SITE.abn}</p>
+              <SocialLinks />
               <p className="callout">
                 Urgent fault? Call {SITE.phoneDisplay}, any hour.
               </p>

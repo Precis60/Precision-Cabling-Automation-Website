@@ -53,7 +53,7 @@ Do steps 1 and 2 together: with the variable set, the site no longer loads at th
 
 - `src/projects.js`: published projects. The Work page and menu link appear with the first one.
 - `src/credentials.js`: licences and insurance. Empty items stay hidden.
-- `src/site.js`: email address and `legalName`, the registered entity.
+- `src/site.js`: email address and `legalName`, the registered entity, and `SOCIAL`, the Facebook and Instagram addresses.
 
 ## Contact details on the site
 
