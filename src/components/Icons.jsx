@@ -82,3 +82,12 @@ export function IconGarden() {
     </Svg>
   );
 }
+
+export function IconSupport() {
+  return (
+    <Svg>
+      <path d="M16 5.5 25 9v6.6c0 5.2-3.6 9-9 10.9-5.4-1.9-9-5.7-9-10.9V9Z" {...stroke} />
+      <path d="m12 15.8 2.9 2.9 5.2-5.4" {...stroke} />
+    </Svg>
+  );
+}

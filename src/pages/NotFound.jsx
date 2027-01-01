@@ -7,7 +7,8 @@ export default function NotFound() {
       <Seo
         title="Page not found | Precision Cabling & Automation"
         description="This page is not on the Precision Cabling & Automation website."
-        path="/404"
+        path="/404/"
+        noindex
       />
       <section className="narrow-hero">
         <div className="wrap prose">

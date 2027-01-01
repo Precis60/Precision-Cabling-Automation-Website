@@ -5,10 +5,10 @@ export function buildEnquiryText(data) {
     `Enquiry: ${data.enquiryLabel}`,
     `Name: ${data.name}`,
     `Email: ${data.email}`,
-    `Phone: ${data.phone || "—"}`,
-    `Site type: ${data.siteType}`,
+    `Phone: ${data.phone}`,
+    `Site type: ${data.siteType || "—"}`,
     `Systems: ${data.systems.length ? data.systems.join(", ") : "—"}`,
-    `Timeline: ${data.timeline}`,
+    `Timeline: ${data.timeline || "—"}`,
     "",
     data.message,
   ].join("\n");

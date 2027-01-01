@@ -5,6 +5,7 @@ import ConsultBand from "../components/ConsultBand";
 import FaqList from "../components/FaqList";
 import { IconAccess, IconAv, IconGarden, IconLighting, IconNetwork, IconSecurity } from "../components/Icons";
 import { imageSrc } from "../images";
+import { businessRef, faqSchema } from "../lib/schema";
 import { getService } from "../serviceContent";
 import { SITE } from "../site";
 import NotFound from "./NotFound";
@@ -21,35 +22,19 @@ const ICONS = {
 export default function ServicePage() {
   const { slug } = useParams();
   const service = getService(slug);
-  const jsonLd = useMemo(() => {
-    if (!service) return null;
-    const graph = [
+  const jsonLd = useMemo(() => service && {
+    "@context": "https://schema.org",
+    "@graph": [
       {
         "@type": "Service",
         name: service.title,
-        serviceType: service.title,
         description: service.hero,
-        provider: {
-          "@type": "ProfessionalService",
-          name: SITE.name,
-          telephone: SITE.phoneTel,
-          email: SITE.email,
-        },
-        areaServed: ["Melbourne", "Mornington Peninsula", "Bellarine"],
-        url: `${SITE.pagesUrl}#/services/${service.slug}`,
+        provider: businessRef,
+        areaServed: ["Melbourne", "Mornington Peninsula", "Bellarine Peninsula"],
+        url: `${SITE.url}services/${service.slug}/`,
       },
-    ];
-    if (service.faqs?.length) {
-      graph.push({
-        "@type": "FAQPage",
-        mainEntity: service.faqs.map((item) => ({
-          "@type": "Question",
-          name: item.q,
-          acceptedAnswer: { "@type": "Answer", text: item.a },
-        })),
-      });
-    }
-    return { "@context": "https://schema.org", "@graph": graph };
+      faqSchema(service.faqs),
+    ],
   }, [service]);
 
   if (!service) return <NotFound />;
@@ -59,11 +44,12 @@ export default function ServicePage() {
   return (
     <>
       <Seo
-        title={`${service.title} | Precision Cabling & Automation`}
+        title={`${service.title} Melbourne | Precision Cabling & Automation`}
         description={service.hero}
-        path={`/services/${service.slug}`}
+        path={`/services/${service.slug}/`}
+        noindex={service.unlisted}
         jsonLd={jsonLd}
-        image={`${SITE.pagesUrl}images/${service.image.file}`}
+        image={service.image.file}
       />
       <section className="hero service-hero">
         <div className="wrap hero-grid">
@@ -98,9 +84,10 @@ export default function ServicePage() {
               </ul>
             </div>
           ))}
+          {service.systems && <p className="callout-dark">{service.systems}</p>}
           {service.related && (
             <p className="related-service">
-              See <Link to={`/services/${service.related.slug}`}>{service.related.text}</Link>.
+              See <Link to={`/services/${service.related.slug}/`}>{service.related.text}</Link>.
             </p>
           )}
         </div>
@@ -117,7 +104,7 @@ export default function ServicePage() {
 
       <ConsultBand
         title={service.cta?.title}
-        text={service.cta?.text || "Tell us about your site and we'll recommend the right next step."}
+        text={service.cta?.text}
       />
     </>
   );

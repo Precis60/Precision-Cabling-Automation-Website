@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { SERVICES } from "../serviceContent";
+import { MAINTENANCE } from "../landingContent";
+import { LISTED_SERVICES } from "../serviceContent";
 import { NAV, SHOP_NAV, SITE } from "../site";
 
 export default function Header() {
@@ -85,7 +86,7 @@ export default function Header() {
           <span className="mark" aria-hidden="true">PCA</span>
           <span className="wordmark">
             <strong>Precision Cabling &amp; Automation</strong>
-            <span>Yarraville</span>
+            <span>Melbourne</span>
           </span>
         </NavLink>
         <button
@@ -122,15 +123,18 @@ export default function Header() {
                   className={servicesOpen ? "nav-sub is-open" : "nav-sub"}
                   onKeyDown={onMenuKeyDown}
                 >
-                  {SERVICES.map((service) => (
+                  {LISTED_SERVICES.map((service) => (
                     <li key={service.slug}>
-                      <NavLink to={`/services/${service.slug}`} onClick={close}>
+                      <NavLink to={`/services/${service.slug}/`} onClick={close}>
                         {service.title}
                       </NavLink>
                     </li>
                   ))}
                   <li>
-                    <NavLink to="/services" end onClick={close}>All services</NavLink>
+                    <NavLink to={MAINTENANCE.path} onClick={close}>{MAINTENANCE.nav}</NavLink>
+                  </li>
+                  <li>
+                    <NavLink to="/services/" end onClick={close}>All services</NavLink>
                   </li>
                 </ul>
               </li>
@@ -151,7 +155,7 @@ export default function Header() {
             <a href={`tel:${SITE.phoneTel}`} onClick={close}>{SITE.phoneDisplay}</a>
           </li>
           <li>
-            <NavLink className="button header-cta" to="/consultation" onClick={close}>
+            <NavLink className="button header-cta" to="/consultation/" onClick={close}>
               Book a consultation
             </NavLink>
           </li>

@@ -1,3 +1,5 @@
+import { PROJECTS } from "./projects";
+
 export const SITE = {
   name: "Precision Cabling & Automation",
   shortName: "Precision Cabling & Automation",
@@ -6,15 +8,26 @@ export const SITE = {
   email: "jamie@projects-consultant.com",
   locality: "Yarraville VIC 3013",
   abn: "ABN: 94 921 400 822",
-  pagesUrl: "https://precis60.github.io/Precision-Cabling-Automation-Website/",
+  /** Registered entity, as shown on the ABN record. Appears in the footer once filled in. */
+  legalName: "",
+  url: import.meta.env.VITE_SITE_URL,
 };
 
+/** Business profiles. Paste the full address and the link appears in the footer and on Contact. */
+export const SOCIAL = [
+  { label: "Facebook", href: "" },
+  { label: "Instagram", href: "" },
+].filter((item) => item.href);
+
+export const BASENAME = import.meta.env.BASE_URL.replace(/\/$/, "");
+
 export const NAV = [
-  { to: "/", label: "Home", end: true },
-  { to: "/services", label: "Services", menu: "services" },
-  { to: "/consultation", label: "Consultation" },
-  { to: "/about-us", label: "About" },
-  { to: "/contact", label: "Contact" },
+  { to: "/services/", label: "Services", menu: "services" },
+  { to: "/commercial/", label: "Commercial" },
+  { to: "/architects-builders/", label: "Architects & builders" },
+  ...(PROJECTS.length ? [{ to: "/work/", label: "Work" }] : []),
+  { to: "/about-us/", label: "About" },
+  { to: "/contact/", label: "Contact" },
 ];
 
 export const EXPERIENCE = "15 years in high-end residential work";
@@ -81,46 +94,22 @@ export const PROCESS = [
   {
     step: "01",
     title: "Consult",
-    text: "We walk the site and understand how it's used.",
+    text: "We walk the site with you and learn how it is used.",
   },
   {
     step: "02",
     title: "Design",
-    text: "Security, network, lighting and AV planned as one system.",
+    text: "Security, network, lighting and AV planned as one system, with a written scope.",
   },
   {
     step: "03",
     title: "Install & program",
-    text: "Our team installs, programs and commissions everything.",
+    text: "We install, program and test it, and work in with your builder and other trades.",
   },
   {
     step: "04",
     title: "Support",
-    text: "Clear handover, maintenance options and 24/7 urgent support.",
-  },
-];
-
-export const CASE_STUDIES = [
-  {
-    id: "01",
-    label: "Placeholder — outcome not published",
-    title: "Private residence",
-    systems: "Security & access",
-    text: "Reserved for an anonymised home: the brief, the systems that were designed and installed, and what changed for the household. No results are claimed until the principal supplies the narrative.",
-  },
-  {
-    id: "02",
-    label: "Placeholder — outcome not published",
-    title: "Commercial site",
-    systems: "Networks & collaboration",
-    text: "Reserved for an anonymised workplace or institutional building. Site name, scale, and outcomes stay blank until they can be published with permission.",
-  },
-  {
-    id: "03",
-    label: "Placeholder — outcome not published",
-    title: "Lighting & automation",
-    systems: "Control, scenes, and handover",
-    text: "Reserved for a project where lighting control or automation was designed, programmed, and left in the client’s hands. Photography and measured outcomes are not invented here.",
+    text: "A clear handover, then maintenance and 24/7 urgent support from the same contact.",
   },
 ];
 
@@ -137,7 +126,7 @@ export const SYSTEM_OPTIONS = [
   "Networks & cabling",
   "Lighting & automation",
   "AV & meeting rooms",
-  "Home & garden",
+  "Maintenance",
   "Not sure yet",
 ];
 
@@ -150,7 +139,8 @@ export const TIMELINES = [
 
 export const ENQUIRY_TYPES = [
   { value: "consultation", label: "Book a consultation" },
-  { value: "assessment", label: "Request a site assessment" },
+  { value: "trade", label: "Architect, builder or designer project" },
+  { value: "maintenance", label: "Maintenance agreement" },
   { value: "urgent", label: "Urgent fault" },
-  { value: "general", label: "General enquiry" },
+  { value: "general", label: "Something else" },
 ];

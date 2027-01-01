@@ -8,7 +8,7 @@ export default function Warranty() {
       <Seo
         title="Support and Warranty | Precision Cabling & Automation"
         description="Support and the 365-day limited warranty on physical goods from Precision Cabling & Automation. Urgent call-out is available 24 hours on 0413 729 663."
-        path="/support-warranty"
+        path="/support-warranty/"
       />
       <article className="section">
         <div className="wrap prose">
@@ -16,7 +16,6 @@ export default function Warranty() {
           <h1>Support &amp; Warranty</h1>
           <p>
             This page states how to reach the practice, and the limited warranty on physical goods previously published for Precision Cabling Suppliers Pty Ltd.
-            The unfinished help text on the old page — including browser-cache advice and a placeholder support address — is not carried across.
             Published October 2026.
           </p>
 
@@ -71,9 +70,9 @@ export default function Warranty() {
             Contact us first, using the address, support email, or mobile above, so we can determine the problem and the appropriate remedy.
           </p>
           <p>
-            <Link to="/company-policies">All policies</Link>
+            <Link to="/company-policies/">All policies</Link>
             {" · "}
-            <Link to="/contact">Contact</Link>
+            <Link to="/contact/">Contact</Link>
           </p>
         </div>
       </article>

@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { IconAccess, IconAv, IconGarden, IconLighting, IconNetwork, IconSecurity } from "./Icons";
+import { IconAccess, IconAv, IconLighting, IconNetwork, IconSecurity, IconSupport } from "./Icons";
 import { imageSrc } from "../images";
-import { SERVICES } from "../serviceContent";
+import { MAINTENANCE } from "../landingContent";
+import { LISTED_SERVICES } from "../serviceContent";
 
 const ICONS = {
   security: IconSecurity,
@@ -9,18 +10,34 @@ const ICONS = {
   networks: IconNetwork,
   lighting: IconLighting,
   av: IconAv,
-  garden: IconGarden,
+  support: IconSupport,
 };
+
+const CARDS = [
+  ...LISTED_SERVICES.map((service) => ({ ...service, to: `/services/${service.slug}/` })),
+  {
+    to: MAINTENANCE.path,
+    title: MAINTENANCE.title,
+    icon: "support",
+    blurb: "Scheduled checks, remote support and an agreed response time.",
+    image: {
+      file: "band-commercial.jpg",
+      width: 2000,
+      height: 857,
+      alt: "Modern office with a long glazed corridor",
+    },
+  },
+];
 
 export default function ServiceCards({ as = "h3" }) {
   const Heading = as;
 
   return (
     <div className="service-grid">
-      {SERVICES.map((service) => {
+      {CARDS.map((service) => {
         const Icon = ICONS[service.icon];
         return (
-          <Link className="service-card" key={service.slug} to={`/services/${service.slug}`}>
+          <Link className="service-card" key={service.to} to={service.to}>
             <img
               src={imageSrc(service.image.file)}
               alt={service.image.alt}

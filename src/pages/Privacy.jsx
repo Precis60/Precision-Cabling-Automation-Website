@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
+import { ANALYTICS_ON } from "../lib/analytics";
 import { SITE } from "../site";
 
 export default function Privacy() {
@@ -8,7 +9,7 @@ export default function Privacy() {
       <Seo
         title="Privacy Policy | Precision Cabling & Automation"
         description="Privacy policy for Precision Cabling & Automation. How contact-form and project information is collected, used, stored, and corrected under the Australian Privacy Principles."
-        path="/privacy"
+        path="/privacy/"
       />
       <article className="section">
         <div className="wrap prose">
@@ -17,7 +18,6 @@ export default function Privacy() {
           <p>
             {SITE.name} handles personal information in line with the Australian Privacy Principles in the Privacy Act 1988 (Cth).
             This policy describes that handling for this website and for the consulting and delivery work that follows an enquiry.
-            It replaces the short policy previously published on the old site, including the unfinished placeholder sentences in that text.
             Published October 2026. {SITE.abn}.
           </p>
           <p>
@@ -36,7 +36,7 @@ export default function Privacy() {
           <p>Personal information is information or an opinion that identifies you. On this site and in the work that follows, that commonly includes:</p>
           <ul>
             <li>Name, email address, and phone number from the contact form, from email, or from a call.</li>
-            <li>Site type, systems of interest, timeline, and the message you send.</li>
+            <li>The message you send and, if you choose to give them, the site type, systems of interest, and timeline.</li>
             <li>Project addresses, drawings, and notes you or your advisers give us so the work can be designed and installed.</li>
             <li>Payment details when a job is invoiced, held only as needed to take payment.</li>
           </ul>
@@ -67,12 +67,15 @@ export default function Privacy() {
 
           <h2>Contact form, email, and logs</h2>
           <p>
-            The form asks for your name, email, phone, site type, systems of interest, timeline, and message.
+            The form asks for your name, phone, email, and a message. Site type, systems of interest, and timeline are optional.
             When the site is configured with a form service, the browser sends the enquiry to that service and it is delivered to {SITE.email}.
             When no form service is configured, the form opens your own email application addressed to {SITE.email} and does not pass through a third-party form processor.
           </p>
           <p>
-            This site does not set advertising cookies and does not run a third-party analytics product unless one is later added and this policy is updated.
+            This site does not set advertising cookies.{" "}
+            {ANALYTICS_ON
+              ? "It uses Plausible Analytics, which counts page visits, phone-link clicks and sent enquiries without cookies and without identifying you. "
+              : "It does not run a third-party analytics product. "}
             The host (GitHub Pages, or a later host) may keep ordinary server logs, such as IP address and browser type, to operate and protect the site.
             Those logs are not used to build a marketing profile.
           </p>
@@ -117,7 +120,7 @@ export default function Privacy() {
 
           <h2>Changes</h2>
           <p>This policy may be updated. The current version is the one on this page.</p>
-          <p><Link to="/company-policies">All policies</Link></p>
+          <p><Link to="/company-policies/">All policies</Link></p>
         </div>
       </article>
     </>

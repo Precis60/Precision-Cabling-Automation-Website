@@ -408,15 +408,6 @@ a.more {
   margin-right: 0;
 }
 
-.fact-strip span {
-  display: block;
-  margin-bottom: 0.35rem;
-  color: var(--brass);
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  letter-spacing: 0.08em;
-}
-
 .section {
   padding: 4.75rem 0;
   border-bottom: 1px solid var(--line);
@@ -1106,7 +1097,7 @@ input[type="radio"] {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-columns: 1.5fr 1.1fr 0.8fr 1fr;
   gap: 2rem;
 }
 
@@ -1174,7 +1165,7 @@ input[type="radio"] {
   font-size: 1.05rem;
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1280px) {
   .menu-toggle {
     display: inline-flex;
     align-items: center;
@@ -1220,7 +1211,9 @@ input[type="radio"] {
     margin: 0.55rem 0 0;
     align-self: flex-start;
   }
+}
 
+@media (max-width: 1080px) {
   .hero-grid,
   .about-grid,
   .contact-layout,
@@ -1632,7 +1625,7 @@ a.service-card:focus-visible .more {
   color: var(--ink);
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1280px) {
   .nav-parent {
     width: 100%;
     justify-content: space-between;
@@ -1655,4 +1648,81 @@ a.service-card:focus-visible .more {
   html {
     scroll-behavior: auto;
   }
+}
+
+.panel-title {
+  font-size: 1.5rem;
+}
+
+.panel .points {
+  margin-bottom: 0;
+}
+
+.audience h3 {
+  margin-bottom: 0.5rem;
+}
+
+.audience a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.study-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.callout-dark {
+  margin: 0;
+  padding-left: 0.95rem;
+  border-left: 2px solid var(--brass);
+  color: var(--muted);
+}
+
+.form-more {
+  border-block: 1px solid var(--line-ink);
+}
+
+.form-more > summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  cursor: pointer;
+  color: var(--brass-deep);
+}
+
+.form-more-body {
+  display: grid;
+  gap: 1rem;
+  padding: 0.5rem 0 1rem;
+}
+
+.header-inner {
+  width: min(1320px, calc(100% - 2.75rem));
+}
+
+.nav-links a,
+.nav-parent {
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .header-inner {
+    width: calc(100% - 1.5rem);
+  }
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }

@@ -1,4 +1,4 @@
-/** Service catalogue. Copy is drawn from existing site facts and the approved page lines. */
+/** Service catalogue. */
 
 export const PILLAR_REDIRECTS = {
   security: "security-cctv",
@@ -13,138 +13,149 @@ export const SERVICES = [
     slug: "security-cctv",
     title: "Security & CCTV",
     icon: "security",
-    blurb: "CCTV, alarms and monitoring, installed and programmed.",
-    hero: "CCTV, alarms and monitoring designed around your property, then installed and programmed by us.",
+    blurb: "Cameras, alarms and monitoring, designed to protect without intruding.",
+    hero: "Cameras, alarms and monitoring designed around your property and the people who use it.",
     image: {
-      file: "service-security.jpg",
-      width: 1400,
-      height: 933,
-      alt: "Illustrative photograph of a bright interior. Not a project by this practice.",
+      file: "detail-interior.jpg",
+      width: 1500,
+      height: 1125,
+      alt: "Open-plan living room with glass doors to the garden",
     },
     sections: [
       {
-        title: "Around the property",
+        title: "Designed around the property",
         points: [
-          "CCTV and alarms planned around how the property is used.",
-          "What is recorded, and how people are told.",
-          "Discreet placement in a home.",
+          "We walk the site, then plan cameras and alarms around how you use it.",
+          "Equipment is placed to suit the architecture, and is discreet in a home.",
+          "You decide what is recorded, who can see it and who is alerted.",
         ],
       },
       {
-        title: "With access",
+        title: "One system, not several apps",
         points: [
-          "Designed as one system with access control and intercom.",
-          "Commercial sites where the audit trail and the door hardware agree.",
+          "Cameras and alarms designed together with access and intercom.",
+          "For commercial sites, door events and footage that can be matched.",
         ],
       },
       {
-        title: "Installed and programmed",
+        title: "Supported after handover",
         points: [
-          "We survey, specify, install, and program.",
-          "After handover, an urgent fault is a phone call.",
+          "We survey, specify, install and program the system ourselves.",
+          "You get a clear handover, and the same contact if something needs attention.",
         ],
       },
     ],
+    systems: "We work with systems including Mobotix.",
     faqs: [
       {
-        q: "Does CCTV include access control?",
-        a: "They are designed as one system. Access and intercom are set out on their own page when entry is the brief.",
+        q: "Can you work with the cameras or alarm we already have?",
+        a: "Often. We check their condition first, then recommend what to keep and what to replace.",
+      },
+      {
+        q: "Can I check the cameras when I am away?",
+        a: "Yes. Remote viewing is set up for the people you choose, and tested with you at handover.",
       },
       {
         q: "What if something fails after handover?",
-        a: "Call us. Urgent support and call-out are available 24 hours, and do not wait on a consultation.",
+        a: "Call us. Urgent support is available 24 hours, without booking a consultation.",
       },
     ],
-    related: { slug: "access-intercom", text: "Access and intercom" },
+    related: { slug: "access-intercom", text: "Access & intercom" },
   },
   {
     slug: "access-intercom",
     title: "Access & intercom",
     icon: "access",
-    blurb: "Keyless entry, intercoms and user schedules.",
-    hero: "Keyless entry, intercoms and user schedules that work seamlessly with your security system.",
+    blurb: "Gates, doors and intercoms that know who to let in, and when.",
+    hero: "Gates, doors and intercoms that work as one, so the right people come and go easily.",
     image: {
-      file: "detail-interior.jpg",
-      width: 1500,
-      height: 1125,
-      alt: "Illustrative photograph of a finished interior. Not a project by this practice.",
+      file: "service-access.jpg",
+      width: 1400,
+      height: 933,
+      alt: "Smart lock on a door, controlled from a phone",
     },
     sections: [
       {
-        title: "Entry",
+        title: "For homes",
         points: [
-          "Keyless entry and intercom, designed with the security system.",
-          "Who may enter is decided in that same design.",
-          "Users, schedules, and notifications programmed on site.",
-          "Discreet work in a home.",
+          "Gate, intercom and front door designed as one entry.",
+          "Keyless entry for family, with separate access for staff and trades.",
+          "Answer the door and open the gate from inside or from your phone.",
         ],
       },
       {
-        title: "Commercial sites",
+        title: "For commercial sites",
         points: [
-          "Door hardware and the audit trail specified together.",
+          "User groups and schedules that match how the building runs.",
+          "An audit trail of who used which door, and when.",
+          "Door hardware and software specified together.",
         ],
       },
       {
-        title: "Installed and programmed",
+        title: "Easy to change",
         points: [
-          "We survey, specify, install, and program.",
-          "Schedules can be changed after handover. An urgent fault is a phone call.",
+          "Users and schedules programmed on site, then shown to the person who will manage them.",
+          "People added or removed after handover, by you or by us.",
         ],
       },
     ],
+    systems: "We work with systems including Mobotix door stations.",
     faqs: [
       {
         q: "Does entry work with CCTV and alarms?",
         a: "Yes. Access, intercom, CCTV and alarm are designed as one system.",
       },
       {
-        q: "Who is programmed onto the system?",
-        a: "Users, schedules and notifications are programmed on site, then handed over.",
+        q: "Can one intercom open more than one gate?",
+        a: "In many cases, yes. We check the gate motors, locks and cabling, then confirm what can be controlled.",
       },
     ],
-    related: { slug: "security-cctv", text: "Security and CCTV" },
+    related: { slug: "security-cctv", text: "Security & CCTV" },
   },
   {
     slug: "networks-cabling",
     title: "Networks & cabling",
     icon: "networks",
-    blurb: "Structured cabling, switching and whole-of-site Wi-Fi.",
+    blurb: "Cabling, switching and Wi-Fi that reach every part of the site.",
     hero: "Structured cabling, switching and whole-of-site Wi-Fi: the foundation every other system relies on.",
     image: {
       file: "service-networks.jpg",
       width: 1400,
       height: 934,
-      alt: "Illustrative photograph of network equipment racks. Not a project by this practice.",
+      alt: "Network racks with patched cabling",
     },
     sections: [
       {
-        title: "Cabling",
+        title: "Wi-Fi where you need it",
         points: [
-          "Structured cabling for homes and commercial floors.",
-          "Routes the build has to allow, designed before the cable is pulled.",
-          "Security, lighting and AV rely on this network.",
+          "Coverage planned for the building, its materials and its outdoor areas.",
+          "Family or staff, guests and building systems kept on separate networks where needed.",
         ],
       },
       {
-        title: "Switching and Wi-Fi",
+        title: "Cabling done once",
         points: [
-          "Switching and wireless, commissioned with the cabling.",
-          "Occupant, guest, and building-services traffic separated where the site needs it.",
+          "Routes designed before the cable is pulled, with room for what comes next.",
+          "Security, lighting and AV planned on the same network from the start.",
         ],
       },
       {
-        title: "What you keep",
+        title: "Clear records",
         points: [
-          "A record of what was pulled, and where it terminates.",
-          "A dwelling, a tenancy, or a larger site — any size we can stay accountable for.",
+          "A record of what was installed and where it terminates.",
+          "Switching and wireless set up and tested with the cabling.",
         ],
       },
     ],
+    systems: "We work with systems including Ubiquiti UniFi.",
     faqs: [
       {
+        q: "Can you fix poor Wi-Fi without rewiring the house?",
+        a: "Sometimes. We test the existing network first, then tell you whether better equipment, better placement or new cabling is the answer.",
+      },
+      {
         q: "Do you only pull the cable?",
-        a: "No. Pathways are designed, cable is installed, and switching and wireless are commissioned.",
+        a: "No. We design the routes, install the cable, then set up and test the switching and Wi-Fi.",
       },
     ],
   },
@@ -152,42 +163,47 @@ export const SERVICES = [
     slug: "lighting-automation",
     title: "Lighting & automation",
     icon: "lighting",
-    blurb: "Scenes and control for how you use the space.",
-    hero: "Lighting scenes and control designed around how you use the space, programmed and handed over simply.",
+    blurb: "Lighting scenes and simple control, matched to how you live or work.",
+    hero: "Lighting scenes and control designed around how you use the space, and simple enough for everyone in it.",
     image: {
       file: "service-lighting.jpg",
       width: 1400,
       height: 934,
-      alt: "Illustrative photograph of interior lighting. Not a project by this practice.",
+      alt: "Grey metal pendant light",
     },
     sections: [
       {
-        title: "Scenes and control",
+        title: "Simple to use",
         points: [
-          "Control matched to the architecture and the way the place is used.",
-          "Keypads, loads, and scenes specified before anything is ordered.",
-          "Programmed on site.",
+          "Scenes for the moments you repeat: arriving, entertaining, going to bed, leaving.",
+          "Fewer switches on the wall, in positions that suit the room.",
+          "Controls that guests and family can use without instructions.",
         ],
       },
       {
-        title: "With the other systems",
+        title: "Designed early",
         points: [
-          "Coordinated with security and AV, so one control does not fight another.",
-          "The same practice specifies the loads, then programs them on site.",
+          "Keypads, lighting loads and scenes specified before anything is ordered.",
+          "Coordinated with your architect, lighting designer and electrician.",
+          "Planned with security and AV, so one control does not fight another.",
         ],
       },
       {
-        title: "Handover",
+        title: "Adjusted once you live with it",
         points: [
-          "You leave able to live with the system, with a path to change it later.",
-          "A small adjustment or a whole building, when we can own the result.",
+          "Programmed on site, in the real rooms.",
+          "Scenes can be changed later as your routine changes.",
         ],
       },
     ],
     faqs: [
       {
         q: "Who programs the scenes?",
-        a: "We do. The same practice specifies, installs, and programs, then stays for handover.",
+        a: "We do. The person who specifies the system also programs it and hands it over.",
+      },
+      {
+        q: "Can automation be added to an existing home?",
+        a: "Often. It depends on the wiring, so we inspect it first and explain the options.",
       },
     ],
   },
@@ -195,46 +211,49 @@ export const SERVICES = [
     slug: "av-meeting-rooms",
     title: "AV & meeting rooms",
     icon: "av",
-    blurb: "Displays, audio and control for living and meeting rooms.",
-    hero: "Displays, audio and control for living rooms, home cinemas and meeting rooms, integrated with everything else.",
+    blurb: "Living rooms, home cinemas and meeting rooms that just start.",
+    hero: "Displays, audio and control for living rooms, home cinemas and meeting rooms, ready when you walk in.",
     image: {
       file: "service-av.jpg",
       width: 1400,
       height: 934,
-      alt: "Illustrative photograph of a living room with a screen. Not a project by this practice.",
+      alt: "Wall-mounted television above timber shelving",
     },
     sections: [
       {
-        title: "Rooms",
+        title: "For homes",
         points: [
-          "Living rooms, home cinemas and meeting rooms: display, audio, and control.",
-          "Homes specified around the architecture, not a rack brochure.",
-          "Commercial and institutional rooms the network and the furniture can support.",
+          "Living rooms and home cinemas designed around the room, not the equipment.",
+          "Screens and speakers that suit the interior, with cabling out of sight.",
+          "One control for the room.",
         ],
       },
       {
-        title: "With the rest of the site",
+        title: "For workplaces",
         points: [
-          "Planned with the network and the lighting.",
-          "Consultation, signal paths, installation, and programming of the control.",
+          "Meeting rooms with display, audio and control that people can start themselves.",
+          "Planned with the network, the lighting and the furniture.",
         ],
       },
       {
-        title: "After the room is in use",
+        title: "Delivered and supported",
         points: [
-          "Support once the room is in use, including urgent call-out.",
+          "We design the signal paths, install the equipment and program the control.",
+          "Support continues once the room is in use, including urgent call-out.",
         ],
       },
     ],
     faqs: [
       {
         q: "Do you only advise on the room?",
-        a: "No. We consult on the signal paths, then install and program the control on site.",
+        a: "No. We design it, then install the equipment and program the control on site.",
       },
     ],
   },
   {
     slug: "home-garden",
+    /** Offered to existing clients: reachable by link, left out of menus and search. */
+    unlisted: true,
     title: "Home & garden",
     icon: "garden",
     blurb: "Scheduled care of the house, garden and grounds.",
@@ -243,7 +262,7 @@ export const SERVICES = [
       file: "service-garden.jpg",
       width: 1400,
       height: 933,
-      alt: "Illustrative photograph of a maintained garden. Not a project by this practice.",
+      alt: "Freshly cut lawn beside a garden bed",
     },
     sections: [
       {
@@ -271,7 +290,7 @@ export const SERVICES = [
         title: "How visits run",
         points: [
           "A walk, a written scope, and an interval agreed for the site.",
-          "The same practice each visit, arranged around irrigation, outdoor lighting, or access already fitted.",
+          "The same contact each visit, arranged around irrigation, outdoor lighting, or access already fitted.",
         ],
       },
     ],
@@ -289,8 +308,8 @@ export const SERVICES = [
         a: "Outdoor work is rescheduled, or swapped for indoor or undercover jobs already on the scope.",
       },
       {
-        q: "Is the practice insured?",
-        a: "Ask on enquiry. The current insurance certificate is sent with the scope, with any licences that apply.",
+        q: "Will I see your insurance certificate?",
+        a: "Yes. The current certificate is sent with the written scope, with any licences that apply.",
       },
       {
         q: "One-off visit, or a regular schedule?",
@@ -307,6 +326,8 @@ export const SERVICES = [
     },
   },
 ];
+
+export const LISTED_SERVICES = SERVICES.filter((service) => !service.unlisted);
 
 export function getService(slug) {
   return SERVICES.find((service) => service.slug === slug);

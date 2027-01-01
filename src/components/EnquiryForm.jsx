@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   ENQUIRY_TYPES,
@@ -7,6 +7,7 @@ import {
   SYSTEM_OPTIONS,
   TIMELINES,
 } from "../site";
+import { track } from "../lib/analytics";
 import { mailtoHref, postEnquiry } from "../lib/enquiry";
 
 const EMPTY = {
@@ -26,15 +27,18 @@ function validEmail(value) {
 
 export default function EnquiryForm({ defaultIntent }) {
   const [params] = useSearchParams();
-  const initialIntent = defaultIntent || params.get("intent") || "consultation";
-  const [intent, setIntent] = useState(
-    ENQUIRY_TYPES.some((item) => item.value === initialIntent) ? initialIntent : "consultation",
-  );
+  const requestedIntent = params.get("intent");
+  const [intent, setIntent] = useState(defaultIntent || "consultation");
+
+  // Applied after load, because the page is built without the address query.
+  useEffect(() => {
+    if (ENQUIRY_TYPES.some((item) => item.value === requestedIntent)) setIntent(requestedIntent);
+  }, [requestedIntent]);
+
   const [fields, setFields] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
   const [sent, setSent] = useState(null);
-  const [submitError, setSubmitError] = useState("");
 
   const enquiryLabel = useMemo(
     () => ENQUIRY_TYPES.find((item) => item.value === intent)?.label || "Enquiry",
@@ -60,21 +64,19 @@ export default function EnquiryForm({ defaultIntent }) {
   function validate() {
     const next = {};
     if (!fields.name.trim()) next.name = "Enter your name.";
+    if (fields.phone.replace(/\D/g, "").length < 8) next.phone = "Enter a phone number we can call.";
     if (!validEmail(fields.email.trim())) next.email = "Enter a valid email address.";
-    if (!fields.siteType) next.siteType = "Choose a site type.";
-    if (!fields.systems.length) next.systems = "Select at least one system, or “Not sure yet”.";
-    if (!fields.timeline) next.timeline = "Choose a timeline.";
-    if (fields.message.trim().length < 10) next.message = "Add a short note about the site or the fault.";
+    if (fields.message.trim().length < 10) next.message = "Add a sentence or two about the site or the fault.";
     return next;
   }
 
   async function onSubmit(event) {
     event.preventDefault();
-    setSubmitError("");
     const nextErrors = validate();
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) {
       setStatus("idle");
+      document.getElementById(Object.keys(nextErrors)[0])?.focus();
       return;
     }
 
@@ -99,17 +101,17 @@ export default function EnquiryForm({ defaultIntent }) {
       if (posted) {
         setSent({ mode: "endpoint" });
         setStatus("sent");
-        if (window.plausible) window.plausible("Consultation enquiry");
+        track("Enquiry sent");
         return;
       }
       const mail = mailtoHref(data);
       setSent({ mode: "mailto", ...mail });
       setStatus("sent");
+      track("Enquiry email opened");
       window.location.href = mail.href;
-    } catch (error) {
+    } catch {
       const mail = mailtoHref(data);
       setSent({ mode: "mailto", ...mail });
-      setSubmitError(error.message || "The form could not be sent.");
       setStatus("fallback");
     }
   }
@@ -118,7 +120,7 @@ export default function EnquiryForm({ defaultIntent }) {
     return (
       <div className="form-success" role="status">
         <p>
-          Enquiry sent to {SITE.email}. We will reply to {fields.email}.
+          Thank you. Your enquiry has been sent, and we will reply to {fields.email}.
         </p>
         <p>
           If the matter is urgent, call <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a>.
@@ -131,14 +133,15 @@ export default function EnquiryForm({ defaultIntent }) {
     <form className="enquiry" onSubmit={onSubmit} noValidate>
       {status === "fallback" && (
         <div className="form-error" role="alert">
-          <p>{submitError} Use the email link below so the enquiry still reaches {SITE.email}.</p>
+          <p>The form could not be sent just now. Please email it to us instead, or call{" "}
+            <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a>.</p>
         </div>
       )}
-      {status === "sent" && sent?.mode === "mailto" && (
+      {sent?.mode === "mailto" && (
         <div className="form-success" role="status">
           <p>
-            Your email application should open with this enquiry addressed to {SITE.email}.
-            If it does not, copy the text and send it yourself.
+            One more step: your enquiry is ready as an email to {SITE.email}. Press send in your email app.
+            If it did not open, use the button, or copy the text below.
           </p>
           <p>
             <a className="button" href={sent.href}>Open email</a>
@@ -163,34 +166,20 @@ export default function EnquiryForm({ defaultIntent }) {
         ))}
       </fieldset>
 
-      <div className="field-row">
-        <div>
-          <label htmlFor="name">Name (required)</label>
-          <input
-            id="name"
-            name="name"
-            autoComplete="name"
-            value={fields.name}
-            aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? "name-error" : undefined}
-            onChange={(event) => update("name", event.target.value)}
-          />
-          {errors.name && <p id="name-error" className="form-error">{errors.name}</p>}
-        </div>
-        <div>
-          <label htmlFor="email">Email (required)</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            value={fields.email}
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? "email-error" : undefined}
-            onChange={(event) => update("email", event.target.value)}
-          />
-          {errors.email && <p id="email-error" className="form-error">{errors.email}</p>}
-        </div>
+      <div>
+        <label htmlFor="name">Name</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          autoComplete="name"
+          required
+          value={fields.name}
+          aria-invalid={Boolean(errors.name)}
+          aria-describedby={errors.name ? "name-error" : undefined}
+          onChange={(event) => update("name", event.target.value)}
+        />
+        {errors.name && <p id="name-error" className="form-error">{errors.name}</p>}
       </div>
 
       <div className="field-row">
@@ -201,71 +190,37 @@ export default function EnquiryForm({ defaultIntent }) {
             name="phone"
             type="tel"
             autoComplete="tel"
+            required
             value={fields.phone}
+            aria-invalid={Boolean(errors.phone)}
+            aria-describedby={errors.phone ? "phone-error" : undefined}
             onChange={(event) => update("phone", event.target.value)}
           />
+          {errors.phone && <p id="phone-error" className="form-error">{errors.phone}</p>}
         </div>
         <div>
-          <label htmlFor="siteType">Site type (required)</label>
-          <select
-            id="siteType"
-            name="siteType"
-            value={fields.siteType}
-            aria-invalid={Boolean(errors.siteType)}
-            aria-describedby={errors.siteType ? "site-error" : undefined}
-            onChange={(event) => update("siteType", event.target.value)}
-          >
-            <option value="">Select</option>
-            {SITE_TYPES.map((type) => (
-              <option key={type} value={type}>{type}</option>
-            ))}
-          </select>
-          {errors.siteType && <p id="site-error" className="form-error">{errors.siteType}</p>}
+          <label htmlFor="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            value={fields.email}
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? "email-error" : undefined}
+            onChange={(event) => update("email", event.target.value)}
+          />
+          {errors.email && <p id="email-error" className="form-error">{errors.email}</p>}
         </div>
       </div>
 
-      <fieldset>
-        <legend className="legend">Systems of interest (required)</legend>
-        <div className="checks">
-          {SYSTEM_OPTIONS.map((system) => (
-            <label key={system}>
-              <input
-                type="checkbox"
-                name="systems"
-                value={system}
-                checked={fields.systems.includes(system)}
-                onChange={() => toggleSystem(system)}
-              />
-              {system}
-            </label>
-          ))}
-        </div>
-        {errors.systems && <p className="form-error">{errors.systems}</p>}
-      </fieldset>
-
       <div>
-        <label htmlFor="timeline">Timeline (required)</label>
-        <select
-          id="timeline"
-          name="timeline"
-          value={fields.timeline}
-          aria-invalid={Boolean(errors.timeline)}
-          aria-describedby={errors.timeline ? "timeline-error" : undefined}
-          onChange={(event) => update("timeline", event.target.value)}
-        >
-          <option value="">Select</option>
-          {TIMELINES.map((item) => (
-            <option key={item} value={item}>{item}</option>
-          ))}
-        </select>
-        {errors.timeline && <p id="timeline-error" className="form-error">{errors.timeline}</p>}
-      </div>
-
-      <div>
-        <label htmlFor="message">Message (required)</label>
+        <label htmlFor="message">Tell us about the site</label>
         <textarea
           id="message"
           name="message"
+          required
           value={fields.message}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : undefined}
@@ -273,6 +228,55 @@ export default function EnquiryForm({ defaultIntent }) {
         />
         {errors.message && <p id="message-error" className="form-error">{errors.message}</p>}
       </div>
+
+      <details className="form-more">
+        <summary>Add project details (optional)</summary>
+        <div className="form-more-body">
+          <div className="field-row">
+            <div>
+              <label htmlFor="siteType">Site type</label>
+              <select
+                id="siteType"
+                name="siteType"
+                value={fields.siteType}
+                onChange={(event) => update("siteType", event.target.value)}
+              >
+                <option value="">Select</option>
+                {SITE_TYPES.map((item) => <option key={item} value={item}>{item}</option>)}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="timeline">Timeline</label>
+              <select
+                id="timeline"
+                name="timeline"
+                value={fields.timeline}
+                onChange={(event) => update("timeline", event.target.value)}
+              >
+                <option value="">Select</option>
+                {TIMELINES.map((item) => <option key={item} value={item}>{item}</option>)}
+              </select>
+            </div>
+          </div>
+          <fieldset>
+            <legend className="legend">Systems of interest</legend>
+            <div className="checks">
+              {SYSTEM_OPTIONS.map((system) => (
+                <label key={system}>
+                  <input
+                    type="checkbox"
+                    name="systems"
+                    value={system}
+                    checked={fields.systems.includes(system)}
+                    onChange={() => toggleSystem(system)}
+                  />
+                  {system}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </div>
+      </details>
 
       <div className="visually-hidden" aria-hidden="true">
         <label htmlFor="company">Company website</label>
@@ -292,7 +296,7 @@ export default function EnquiryForm({ defaultIntent }) {
         </button>
       </div>
       <p className="placeholder-note">
-        Enquiries go to {SITE.email}. For an urgent fault, call{" "}
+        For an urgent fault, call{" "}
         <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a>.
       </p>
     </form>

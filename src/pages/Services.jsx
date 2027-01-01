@@ -6,8 +6,8 @@ export default function Services() {
     <>
       <Seo
         title="Services | Precision Cabling & Automation"
-        description="Security and CCTV, access and intercom, networks and cabling, lighting and automation, AV and meeting rooms, and home and garden maintenance."
-        path="/services"
+        description="Security and CCTV, access and intercom, networks and cabling, lighting and automation, AV and meeting rooms, and maintenance agreements for homes and commercial sites."
+        path="/services/"
       />
       <section className="section services-index">
         <div className="wrap">

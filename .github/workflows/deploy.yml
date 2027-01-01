@@ -26,6 +26,7 @@ jobs:
 
     - name: Build
       env:
+        VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
         VITE_CONTACT_FORM_ENDPOINT: ${{ secrets.VITE_CONTACT_FORM_ENDPOINT }}
         VITE_PLAUSIBLE_DOMAIN: ${{ secrets.VITE_PLAUSIBLE_DOMAIN }}
       run: npm run build

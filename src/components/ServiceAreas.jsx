@@ -1,39 +1,30 @@
+import { Link } from "react-router-dom";
+import { AREA_PAGES } from "../landingContent";
 import { SERVICE_AREAS } from "../site";
 
-export default function ServiceAreas({ text, collapsible = false }) {
-  const areas = (
-    <div className="grid-3">
-      {SERVICE_AREAS.map((area) => (
-        <article className={collapsible ? "area-copy" : "panel"} key={area.region}>
-          <h3>{area.region}</h3>
-          <p>{area.suburbs.join(", ")}.</p>
-        </article>
-      ))}
-    </div>
-  );
-
-  if (collapsible) {
-    return (
-      <details className="areas-details">
-        <summary>Suburbs we cover</summary>
-        <div className="disclosure-body">
-          {areas}
-          <p className="after-block">Other locations by arrangement.</p>
-        </div>
-      </details>
-    );
-  }
-
+export default function ServiceAreas() {
   return (
-    <section className="section" aria-labelledby="areas-title">
-      <div className="wrap">
-        <div className="section-head">
-          <h2 id="areas-title">Where we work</h2>
-          {text ? <p>{text}</p> : null}
+    <details className="areas-details">
+      <summary>Suburbs we cover</summary>
+      <div className="disclosure-body">
+        <div className="grid-3">
+          {SERVICE_AREAS.map((area) => (
+            <article className="area-copy" key={area.region}>
+              <h3>{area.region}</h3>
+              <p>{area.suburbs.join(", ")}.</p>
+            </article>
+          ))}
         </div>
-        {areas}
-        <p className="after-block">Other locations by arrangement.</p>
+        <p className="after-block">
+          Other locations by arrangement. More about{" "}
+          {AREA_PAGES.map((page, index) => (
+            <span key={page.path}>
+              {index === 0 ? "" : index === AREA_PAGES.length - 1 ? " and " : ", "}
+              <Link to={page.path}>{page.nav}</Link>
+            </span>
+          ))}.
+        </p>
       </div>
-    </section>
+    </details>
   );
 }

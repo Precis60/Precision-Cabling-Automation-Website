@@ -1,19 +1,21 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
 import "./site.css";
 import App from "./App.jsx";
+import { startAnalytics } from "./lib/analytics";
+import { BASENAME } from "./site";
 
-const domain = import.meta.env.VITE_PLAUSIBLE_DOMAIN?.trim();
-if (domain) {
-  const script = document.createElement("script");
-  script.defer = true;
-  script.dataset.domain = domain;
-  script.src = "https://plausible.io/js/script.js";
-  document.head.appendChild(script);
-}
+startAnalytics();
 
-createRoot(document.getElementById("root")).render(
+const root = document.getElementById("root");
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <BrowserRouter basename={BASENAME}>
+      <App />
+    </BrowserRouter>
+  </StrictMode>
 );
+
+if (root.hasChildNodes()) hydrateRoot(root, app);
+else createRoot(root).render(app);

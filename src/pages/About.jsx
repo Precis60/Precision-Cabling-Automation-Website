@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Credentials from "../components/Credentials";
 import Seo from "../components/Seo";
 import { imageSrc } from "../images";
 import { EXPERIENCE } from "../site";
@@ -7,14 +8,14 @@ export default function About() {
   return (
     <>
       <Seo
-        title="About | Precision Cabling & Automation"
-        description="Precision Cabling & Automation is led by Jamie Anderson, with 15 years in high-end residential work. Consultation, installation, programming and support across Melbourne, the Mornington Peninsula, and the Bellarine."
-        path="/about-us"
+        title="About Jamie Anderson | Precision Cabling & Automation"
+        description="Precision Cabling & Automation is led by Jamie Anderson, with 15 years in high-end residential work. Deal with one person from first meeting to support."
+        path="/about-us/"
       />
       <section className="narrow-hero">
         <div className="wrap">
           <span className="kicker">About</span>
-          <h1>Precision Cabling &amp; Automation</h1>
+          <h1>The person you meet is the person responsible.</h1>
         </div>
       </section>
 
@@ -23,19 +24,24 @@ export default function About() {
           <div className="prose">
             <h2>Jamie Anderson</h2>
             <p>
-              Jamie Anderson is the principal, with {EXPERIENCE}. He consults on the building, specifies the systems, and stays for installation and programming. Clients deal with him from the first meeting through handover. Where a project needs other trades, they work to a scope he remains accountable for.
+              Jamie leads Precision Cabling &amp; Automation, with {EXPERIENCE}. He walks the site, specifies the systems, and stays through installation and programming. You deal with him from the first meeting to handover, and afterwards when you need support.
+            </p>
+            <h2>One system, one contact</h2>
+            <p>
+              Security, networks, lighting and AV depend on each other, so we design them together. Where a project needs other trades, they work to a scope Jamie remains accountable for.
+            </p>
+            <h2>Discretion</h2>
+            <p>
+              We work in private homes and on sensitive sites. We do not publish client names, addresses or the details of a security system.
             </p>
             <p>
-              The practice works across Melbourne, the Mornington Peninsula and the Bellarine. Private clients, architects, builders, and the people who run a building all start with a consultation. It covers residences and commercial sites, including large ones, and smaller jobs that still need the same care. Security, networks, lighting control, AV, and home and garden maintenance run from that consultation through handover. Maintenance and urgent call-out stay with the same contact.
-            </p>
-            <p>
-              <Link className="button" to="/consultation">Book a consultation</Link>
+              <Link className="button" to="/consultation/">Book a consultation</Link>
             </p>
           </div>
           <figure className="about-figure">
             <img
               src={imageSrc("detail-interior.jpg")}
-              alt="Illustrative photograph of a finished interior. Not the premises, and not a client project."
+              alt="Open-plan living room with a timber feature wall"
               width="1500"
               height="1125"
               loading="lazy"
@@ -44,6 +50,7 @@ export default function About() {
           </figure>
         </div>
       </section>
+      <Credentials />
     </>
   );
 }

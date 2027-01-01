@@ -8,7 +8,7 @@ export default function Terms() {
       <Seo
         title="Terms of Service | Precision Cabling & Automation"
         description="Terms of Service for Precision Cabling & Automation, Yarraville. Victorian law, Australian Consumer Law, goods and services, and dispute resolution."
-        path="/terms"
+        path="/terms/"
       />
       <article className="section">
         <div className="wrap prose">
@@ -16,13 +16,11 @@ export default function Terms() {
           <h1>Terms of Service</h1>
           <p>
             These terms govern use of this website and the goods and services offered by the business.
-            They carry the substance of the terms previously published for www.precisioncabling.com.au,
-            edited so they describe this marketing and enquiry site rather than an online shop.
             Published October 2026. {SITE.abn}.
           </p>
           <p>
             The public name of the practice is {SITE.name}. The previous terms named the operator as Precision Cabling Suppliers.
-            If the registered entity name differs, it will be confirmed with the ABN. Until then, contact {SITE.email}.
+            Questions about these terms can be sent to {SITE.email}.
           </p>
           <p>
             By using this site, you indicate that you have read these terms and agree to abide by them.
@@ -122,7 +120,7 @@ export default function Terms() {
             Mobile: <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a>
           </p>
           <p>
-            <Link to="/company-policies">All policies</Link>
+            <Link to="/company-policies/">All policies</Link>
           </p>
         </div>
       </article>
